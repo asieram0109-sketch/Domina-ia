@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Domina la IA — Guías, trucos y plantillas para usar IAs al máximo</title>
+  <meta name="description" content="Aprende a usar las mejores IAs: prompts, flujos de trabajo, herramientas, plantillas y casos prácticos para sacarles el máximo partido." />
+  <meta name="keywords" content="IA, inteligencia artificial, prompts, ChatGPT, prompts engineering, productividad, tutoriales IA" />
+  <link rel="canonical" href="https://TU-USUARIO.github.io/tu-repo/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Domina la IA — Guías y plantillas" />
+  <meta property="og:description" content="Guías, trucos y plantillas para exprimir las inteligencias artificiales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee9812?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=..." />
+  <meta property="og:url" content="https://TU-USUARIO.github.io/tu-repo/" />
+
+  <!-- JSON-LD (estructura básica) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"Domina la IA",
+    "url":"https://TU-USUARIO.github.io/tu-repo/",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://TU-USUARIO.github.io/tu-repo/?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+
+  <style>
+    /* Reset & base */
+    :root{
+      --accent:#5b21b6;
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#071029 0%, #0f1724 100%);color:#e6eef8;line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    .wrap{max-width:var(--maxw);margin:28px auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#6d28d9,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 4px 18px rgba(11,12,20,.6)}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted)}
+    nav a.cta{background:var(--accent);color:white;padding:8px 14px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:26px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:20px;box-shadow:0 6px 30px rgba(2,6,23,.6)}
+    h1{margin:0 0 8px 0;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .feat{background:var(--glass);padding:10px;border-radius:10px;font-size:14px;color:var(--muted)}
+    .aside .box-title{font-weight:700;margin-bottom:8px}
+    .tools-list{display:flex;flex-direction:column;gap:8px}
+    .tools-list a{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;color:#dff;display:flex;justify-content:space-between;align-items:center}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .article{padding:16px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.015));min-height:120px}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:30px;padding:18px;border-radius:10px;background:transparent;display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+    input[type="search"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    /* Responsive */
+    @media (max-width:950px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:600px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      nav{flex-wrap:wrap}
+    }
+    /* Tiny button */
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white}
+    .ad-placeholder{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:8px;text-align:center;color:var(--muted);}
+    .faq dt{font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">IA</div>
+        <div>
+          <div style="font-weight:700">Domina la IA</div>
+          <div class="small">Guías y plantillas para exprimir las inteligencias artificiales</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#guia">Guía rápida</a>
+        <a href="#plantillas">Plantillas</a>
+        <a href="#recursos">Recursos</a>
+        <a class="cta" href="#empezar">Empezar</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Cómo usar IAs al máximo: prompts, flujos y plantillas</h1>
+        <p class="lead">Tutoriales prácticos, flujos de trabajo para productividad y plantillas que puedes copiar y pegar para obtener mejores respuestas de modelos como ChatGPT, Claude, Bard y otras herramientas.</p>
+
+        <div class="features">
+          <div class="feat">Guías paso a paso</div>
+          <div class="feat">Plantillas listas</div>
+          <div class="feat">Casos reales</div>
+          <div class="feat">Herramientas y comparativas</div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+          <a class="btn" href="#plantillas">Descargar plantillas</a>
+          <a style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--muted)" href="#guia">Leer guía</a>
+        </div>
+
+        <div style="margin-top:16px">
+          <label class="small">Buscar en la web</label>
+          <input id="search" type="search" placeholder="Buscar: prompts, productividad, herramientas..." />
+        </div>
+      </div>
+
+      <aside class="card aside">
+        <div class="box-title">Herramientas destacadas</div>
+        <div class="tools-list">
+          <a href="https://chat.openai.com" target="_blank" rel="noopener">ChatGPT — ideas y prompts <span class="small">→</span></a>
+          <a href="https://bard.google.com" target="_blank" rel="noopener">Google Bard — brainstorming <span class="small">→</span></a>
+          <a href="https://platform.openai.com" target="_blank" rel="noopener">OpenAI API — automatizaciones <span class="small">→</span></a>
+          <a href="#recursos" target="_self">Más recursos <span class="small">→</span></a>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="small">Anuncio</div>
+          <div class="ad-placeholder" id="ad-1">Espacio para AdSense (reemplaza con tu código)</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="guia">
+      <div class="grid">
+        <article class="article">
+          <h3>Guía rápida: Construir prompts efectivos</h3>
+          <p class="small">Estructura sugerida: contexto → tarea → restricciones → ejemplos → salida deseada.</p>
+          <p style="margin-top:8px">Ejemplo: <em>"Eres un experto en marketing. Resume este texto en 3 bullets orientados a redes sociales..."</em></p>
+        </article>
+
+        <article class="article">
+          <h3>Flujos de trabajo: productividad con IA</h3>
+          <p class="small">Automatiza tareas repetitivas: extracción de datos, resúmenes, generación de emails, pruebas A/B para copies.</p>
+        </article>
+
+        <article class="article">
+          <h3>Ética y seguridad</h3>
+          <p class="small">Mejores prácticas: verificar fuentes, evitar datos personales, revisar outputs antes de publicar.</p>
+        </article>
+
+        <article class="article">
+          <h3 id="plantillas">Plantillas listas</h3>
+          <p class="small">Plantillas para emails, clasificación de textos, codificación, tests, entrevistas y más.</p>
+          <ul class="small">
+            <li>Plantilla: Resumen ejecutivo con bullets</li>
+            <li>Plantilla: Extracción de entidades</li>
+            <li>Plantilla: Reescritura para tono X</li>
+          </ul>
+        </article>
+
+        <article class="article">
+          <h3 id="recursos">Recursos & Cursos</h3>
+          <p class="small">Enlaces a documentación oficial, foros y colecciones de prompts.</p>
+        </article>
+
+        <article class="article">
+          <h3>Newsletter (opcional)</h3>
+          <p class="small">De momento, pon un correo o enlace a tu formulario. (Puedes integrar MailerLite/ConvertKit más adelante)</p>
+          <form onsubmit="alert('Gracias — agrega un backend o usa una plataforma como MailerLite');return false;">
+            <input style="width:100%;padding:10px;border-radius:8px;margin-top:8px" placeholder="Tu email" />
+            <div style="margin-top:8px"><button class="btn" type="submit">Apuntarme</button></div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section style="margin-top:22px" class="card">
+      <h2>Preguntas frecuentes</h2>
+      <dl class="faq" style="margin-top:8px;color:var(--muted)">
+        <dt>¿Puedo monetizar con AdSense?</dt>
+        <dd>Sí. Añade el script de AdSense en el &lt;head&gt; y los bloques en zonas como #ad-1. Debes cumplir políticas y obtener aprobación.</dd>
+        <dt>¿Necesito dominio propio?</dt>
+        <dd>No es obligatorio; GitHub Pages funciona con username.github.io. Un dominio propio profesional ayuda al SEO.</dd>
+      </dl>
+    </section>
+
+    <footer>
+      <div class="small">© Domina la IA — Plantillas y guías • Hecho por ti</div>
+      <div class="small">Hecho con ♥ · <a href="#recursos">Recursos</a></div>
+    </footer>
+  </div>
+
+  <!-- AdSense: coloca tu código real aquí tras la aprobación -->
+  <!-- EJEMPLO (NO FUNCIONA hasta que reemplaces con tu código de editor de AdSense):
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="1234567890"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+  -->
+
+  <script>
+    // Buscador simple por texto (client-side)
+    const articles = Array.from(document.querySelectorAll('.article'));
+    const search = document.getElementById('search');
+    search.addEventListener('input', e=>{
+      const q = e.target.value.trim().toLowerCase();
+      if(!q){
+        articles.forEach(a=>a.style.display='block');
+        return;
+      }
+      articles.forEach(a=>{
+        const text = a.innerText.toLowerCase();
+        a.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    });
+
+    // Reemplaza el placeholder de anuncio con un bloque real si AdSense está integrado
+    function insertAd() {
+      const ad = document.getElementById('ad-1');
+      // Si AdSense ya cargado, podrías crear y re-renderizar aquí.
+      // Placeholder por ahora:
+      ad.innerHTML = '<strong>Anuncio</strong><div class="small">Aquí va tu bloque de AdSense</div>';
+    }
+    insertAd();
+  </script>
+</body>
+</html>
